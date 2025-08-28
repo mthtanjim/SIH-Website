@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Trails - Adventure Awaits</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'merriweather': ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        'nature-green': '#2D5016',
+                        'earth-brown': '#8B4513',
+                        'sky-blue': '#87CEEB',
+                        'sunset-orange': '#FF6B35',
+                        'forest-green': '#355E3B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom CSS for additional styling */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .hero-parallax {
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3');
+        }
+        
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+        
+        .quote-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* Lazy loading styles */
+        .lazy {
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .lazy.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-poppins">
+    <!-- Sticky Header -->
+    <header class="sticky-header bg-white shadow-lg">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-mountain text-2xl text-nature-green"></i>
+                    <span class="text-2xl font-bold text-nature-green">Wanderlust Trails</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-nature-green transition-colors">Home</a>
+                    <div class="relative group">
+                        <a href="destinations.html" class="text-gray-700 hover:text-nature-green transition-colors">Destinations</a>
+                        <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <a href="asia.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Asia</a>
+                            <a href="europe.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Europe</a>
+                            <a href="americas.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Americas</a>
+                            <a href="africa.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Africa</a>
+                        </div>
+                    </div>
+                    <a href="travel-tips.html" class="text-gray-700 hover:text-nature-green transition-colors">Travel Tips</a>
+                    <a href="packing-lists.html" class="text-gray-700 hover:text-nature-green transition-colors">Packing Lists</a>
+                    <a href="photo-essays.html" class="text-gray-700 hover:text-nature-green transition-colors">Photo Essays</a>
+                    <a href="about.html" class="text-gray-700 hover:text-nature-green transition-colors">About</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-nature-green transition-colors">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <i class="fas fa-bars text-2xl text-nature-green"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden hidden mt-4">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-nature-green">Home</a>
+                <a href="destinations.html" class="block py-2 text-gray-700 hover:text-nature-green">Destinations</a>
+                <a href="travel-tips.html" class="block py-2 text-gray-700 hover:text-nature-green">Travel Tips</a>
+                <a href="packing-lists.html" class="block py-2 text-gray-700 hover:text-nature-green">Packing Lists</a>
+                <a href="photo-essays.html" class="block py-2 text-gray-700 hover:text-nature-green">Photo Essays</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-nature-green">About</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-nature-green">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Parallax -->
+    <section class="hero-parallax h-screen flex items-center justify-center text-white text-center parallax">
+        <div class="animate-fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">Adventure Awaits</h1>
+            <p class="text-xl md:text-2xl mb-8 font-merriweather">Discover the world's most breathtaking destinations</p>
+            <button onclick="showWelcomePopup()" class="bg-sunset-orange hover:bg-opacity-90 px-8 py-3 rounded-full text-lg font-semibold transition-all transform hover:scale-105">
+                Start Your Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Posts Carousel -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-nature-green">Featured Adventures</h2>
+            
+            <div class="carousel-container rounded-lg overflow-hidden shadow-2xl">
+                <div id="carousel-track" class="carousel-track">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide relative">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3" 
+                             alt="Mountain Adventure" class="w-full h-96 object-cover lazy">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <h3 class="text-3xl font-bold mb-4">Himalayan Heights</h3>
+                                <p class="text-lg font-merriweather">Experience the majesty of the world's highest peaks</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide relative">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3" 
+                             alt="Tropical Paradise" class="w-full h-96 object-cover lazy">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <h3 class="text-3xl font-bold mb-4">Tropical Paradise</h3>
+                                <p class="text-lg font-merriweather">Pristine beaches and crystal-clear waters await</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide relative">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3" 
+                             alt="Forest Trail" class="w-full h-96 object-cover lazy">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <h3 class="text-3xl font-bold mb-4">Forest Trails</h3>
+                                <p class="text-lg font-merriweather">Immerse yourself in nature's tranquil beauty</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Navigation -->
+                <button onclick="previousSlide()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-40 text-white p-2 rounded-full">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-40 text-white p-2 rounded-full">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section py-16 text-white text-center">
+        <div class="container mx-auto px-6">
+            <blockquote class="text-2xl md:text-4xl font-merriweather italic mb-4">
+                "The world is a book, and those who do not travel read only one page."
+            </blockquote>
+            <cite class="text-lg">- Augustine of Hippo</cite>
+        </div>
+    </section>
+
+    <!-- Latest Blog Posts -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-nature-green">Latest Stories</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:transform hover:scale-105 transition-all">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3" 
+                         alt="Backpacking Europe" class="w-full h-48 object-cover lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Backpacking Through Europe: A Complete Guide</h3>
+                        <p class="text-gray-600 font-merriweather mb-4">Discover the best routes, budget tips, and hidden gems across European capitals...</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>March 15, 2025</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Blog Post 2 -->
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:transform hover:scale-105 transition-all">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3" 
+                         alt="Mountain Hiking" class="w-full h-48 object-cover lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Essential Mountain Hiking Gear</h3>
+                        <p class="text-gray-600 font-merriweather mb-4">Everything you need to know about proper equipment for high-altitude adventures...</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>March 10, 2025</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Blog Post 3 -->
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:transform hover:scale-105 transition-all">
+                    <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?ixlib=rb-4.0.3" 
+                         alt="Solo Travel" class="w-full h-48 object-cover lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Solo Travel: Finding Yourself on the Road</h3>
+                        <p class="text-gray-600 font-merriweather mb-4">The transformative power of traveling alone and embracing new experiences...</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>March 5, 2025</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <!-- View More Button -->
+            <div class="text-center mt-12">
+                <button onclick="showMorePosts()" class="bg-nature-green hover:bg-forest-green text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                    View More Stories
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="bg-nature-green py-16 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">Never Miss an Adventure</h2>
+            <p class="text-lg mb-8 font-merriweather">Subscribe to our newsletter for the latest travel stories and tips</p>
+            
+            <form class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Enter your email" 
+                       class="flex-1 px-4 py-3 rounded-l-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-sunset-orange">
+                <button type="submit" class="bg-sunset-orange hover:bg-opacity-90 px-6 py-3 rounded-r-full font-semibold transition-colors">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-mountain text-2xl text-nature-green"></i>
+                        <span class="text-xl font-bold">Wanderlust Trails</span>
+                    </div>
+                    <p class="text-gray-400 font-merriweather">Inspiring wanderers to explore the world's most beautiful destinations through authentic travel stories and practical guides.</p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="privacy.html" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Categories -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Categories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="destinations.html" class="text-gray-400 hover:text-white transition-colors">Destinations</a></li>
+                        <li><a href="travel-tips.html" class="text-gray-400 hover:text-white transition-colors">Travel Tips</a></li>
+                        <li><a href="packing-lists.html" class="text-gray-400 hover:text-white transition-colors">Packing Lists</a></li>
+                        <li><a href="photo-essays.html" class="text-gray-400 hover:text-white transition-colors">Photo Essays</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors"><i class="fab fa-google-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Wanderlust Trails. All rights reserved. | Designed with <i class="fas fa-heart text-red-500"></i> for travelers worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+
+        function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function previousSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        // Auto-rotate carousel
+        setInterval(nextSlide, 5000);
+
+        // JavaScript Popup Functions (Required by assignment)
+        function showWelcomePopup() {
+            const popup = window.open('', 'Welcome', 'width=400,height=300,scrollbars=yes,resizable=yes');
+            popup.document.write(`
+                <html>
+                <head>
+                    <title>Welcome to Wanderlust Trails</title>
+                    <style>
+                        body { font-family: 'Arial', sans-serif; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; }
+                        h1 { color: #fff; margin-bottom: 20px; }
+                        p { font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+                        button { background: #FF6B35; color: white; padding: 10px 20px; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; }
+                        button:hover { background: #e55a2e; }
+                    </style>
+                </head>
+                <body>
+                    <h1>🌍 Welcome, Fellow Traveler!</h1>
+                    <p>Thank you for joining our community of adventure seekers. Get ready to discover amazing destinations, insider tips, and inspiring stories from around the globe!</p>
+                    <p>Your journey to extraordinary experiences starts here.</p>
+                    <button onclick="window.close()">Start Exploring!</button>
+                </body>
+                </html>
+            `);
+        }
+
+        function showMorePosts() {
+            const popup = window.open('', 'MorePosts', 'width=500,height=400,scrollbars=yes,resizable=yes');
+            popup.document.write(`
+                <html>
+                <head>
+                    <title>More Travel Stories</title>
+                    <style>
+                        body { font-family: 'Arial', sans-serif; padding: 20px; background: #f8f9fa; }
+                        h1 { color: #2D5016; margin-bottom: 20px; }
+                        .story { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+                        .story h3 { color: #355E3B; margin-bottom: 10px; }
+                        .story p { color: #666; line-height: 1.6; }
+                        button { background: #2D5016; color: white; padding: 10px 20px; border: none; border-radius: 25px; cursor: pointer; margin-top: 20px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>📚 More Travel Stories</h1>
+                    <div class="story">
+                        <h3>🏝️ Island Hopping in Thailand</h3>
+                        <p>Discover the pristine beaches and vibrant culture of Thailand's most beautiful islands.</p>
+                    </div>
+                    <div class="story">
+                        <h3>🏔️ Trekking in Patagonia</h3>
+                        <p>An epic journey through one of the world's last wilderness frontiers.</p>
+                    </div>
+                    <div class="story">
+                        <h3>🌸 Cherry Blossom Season in Japan</h3>
+                        <p>Experience the magic of sakura season in Japan's most picturesque locations.</p>
+                    </div>
+                    <button onclick="window.close()">Close Window</button>
+                </body>
+                </html>
+            `);
+        }
+
+        // Alert Box (Required by assignment)
+        function showTravelAlert() {
+            alert("🌟 Don't forget to check out our latest packing lists and travel tips before your next adventure! Safe travels!");
+        }
+
+        // Show alert after 3 seconds of page load
+        setTimeout(showTravelAlert, 3000);
+
+        // Lazy Loading for Images
+        document.addEventListener('DOMContentLoaded', function() {
+            const lazyImages = document.querySelectorAll('.lazy');
+            
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            lazyImages.forEach(img => imageObserver.observe(img));
+        });
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+    <!-- W3C HTML5 Validation Icon -->
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <a href="http://validator.w3.org/check?uri=referer">
+            <img src="http://www.w3.org/Icons/valid-html401" alt="Valid HTML 4.01 Strict" height="31" width="80" />
+        </a>
+    </div>
+</body>
+</html>
