@@ -9,7 +9,7 @@ Wanderlust Trails is a travel blog-style website designed to inspire travelers t
 ├── index.html # Home page
 ├── about.html # About us page
 ├── destinations.html # Destination categories
-├── travel-tips.html # Travel tips & guides
+├── traveltip.html # Travel tips & guides
 ├── packing-lists.html # Professional packing checklists
 ├── photo-essays.html # Visual stories
 ├── contact.html # Contact page
